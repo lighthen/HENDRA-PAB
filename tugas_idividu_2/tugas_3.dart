@@ -109,7 +109,7 @@ class LibraryManagementSystem {
       print('ERROR: Judul buku tidak boleh kosong!');
       return;
     }
-    // Cek duplikasi judul
+    //cek duplikasi judul
     if (isBookTitleDuplicate(title)) {
       print('ERROR: Judul buku sudah ada!');
       return;
@@ -214,7 +214,7 @@ class LibraryManagementSystem {
       print('ERROR: Mahasiswa sudah meminjam 2 buku (batas maksimal)!');
       return;
     }
-    // Tampilkan data buku yang tersedia
+    //menamampilkan data buku yang tersedia
     print('\nDaftar Buku Tersedia:');
     displayBooks();
     stdout.write('\nMasukkan ID buku yang akan dipinjam: ');
@@ -223,7 +223,7 @@ class LibraryManagementSystem {
       print('ERROR: ID buku tidak boleh kosong!');
       return;
     }
-    // Cari buku
+    //cari buku
     var book = books.firstWhere(
       (b) => b['id'] == bookId,
       orElse: () => {}
@@ -232,12 +232,12 @@ class LibraryManagementSystem {
       print('ERROR: Buku dengan ID $bookId tidak ditemukan!');
       return;
     }
-    // Cek stok buku (tidak boleh dipinjam jika stok = 1)
+    //cek stok buku (tidak boleh dipinjam jika stok = 1)
     if (book['stok'] == 1) {
       print('ERROR: Stok buku tinggal 1, tidak dapat dipinjam!');
       return;
     }
-    // Cek apakah buku sudah dipinjam mahasiswa ini
+    //cek apakah buku sudah dipinjam mahasiswa ini
     bool alreadyBorrowed = borrowings.any(
       (b) => b['nim'] == nim && b['book_id'] == bookId
     );
@@ -245,9 +245,9 @@ class LibraryManagementSystem {
       print('ERROR: Mahasiswa sudah meminjam buku ini!');
       return;
     }
-    // Kurangi stok buku
+    //kurangi stok buku
     book['stok'] = book['stok'] - 1;
-    // Tambah data peminjaman
+    //tambah data peminjaman
     borrowings.add({
       'nim': nim,
       'nama': student['nama'],
@@ -259,7 +259,7 @@ class LibraryManagementSystem {
     print('Sisa stok: ${book['stok']}');
   }
   
-  // Method untuk menampilkan semua buku
+  //mthod untuk menampilkan semua buku
   void displayBooks() {
     print('\n========================================');
     print('DATA BUKU');
@@ -275,7 +275,7 @@ class LibraryManagementSystem {
     }
   }
   
-  // Method untuk menampilkan semua mahasiswa
+  //method untuk menampilkan semua mahasiswa
   void displayStudents() {
     print('\n========================================');
     print('DATA MAHASISWA POLINDRA');
@@ -291,7 +291,7 @@ class LibraryManagementSystem {
     }
   }
   
-  // Method untuk menampilkan data peminjaman
+  //method untuk menampilkan data peminjaman
   void displayBorrowings() {
     print('\n========================================');
     print('DATA PEMINJAMAN BUKU');
@@ -302,7 +302,7 @@ class LibraryManagementSystem {
       return;
     }
     
-    // Group by mahasiswa
+    //group by mahasiswa
     var studentNims = borrowings.map((b) => b['nim']).toSet();
     int no = 1;
     
@@ -325,17 +325,17 @@ class LibraryManagementSystem {
     }
   }
   
-  // Helper method untuk cek duplikasi judul buku
+  //helper method untuk cek duplikasi judul buku
   bool isBookTitleDuplicate(String title) {
     return books.any((book) => book['judul'].toString().toLowerCase() == title.toLowerCase());
   }
   
-  // Helper method untuk cek duplikasi NIM mahasiswa
+  //helper method untuk cek duplikasi NIM mahasiswa
   bool isStudentNimDuplicate(String nim) {
     return students.any((student) => student['nim'].toString() == nim);
   }
   
-  // Helper method untuk cek duplikasi nama mahasiswa
+  //helper method untuk cek duplikasi nama mahasiswa
   bool isStudentNameDuplicate(String name) {
     return students.any((student) => student['nama'].toString().toLowerCase() == name.toLowerCase());
   }
